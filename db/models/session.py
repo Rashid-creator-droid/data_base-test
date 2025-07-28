@@ -1,12 +1,10 @@
 from sqlalchemy import Column, BigInteger, String, TIMESTAMP
+from sqlalchemy.orm import Mapped, mapped_column
 
-from db.db_halper.db_halper import Base
+from db.models.base import Base
 
 
 class Session(Base):
-    __tablename__ = "session"
-
-    id = Column(BigInteger, primary_key=True, autoincrement=True)
-    session_key = Column(String(1000), nullable=False)
-    created_time = Column(TIMESTAMP)
-    build_number = Column(BigInteger, nullable=False)
+    session_key: Mapped[str] = mapped_column(String(1000), nullable=False)
+    created_time: Mapped[str | None] = mapped_column(TIMESTAMP)
+    build_number: Mapped[int] = mapped_column(BigInteger, nullable=False)

@@ -1,10 +1,8 @@
-from sqlalchemy import Column, Integer, String
+from sqlalchemy import String
+from sqlalchemy.orm import Mapped, mapped_column
 
-from db.db_halper.db_halper import Base
+from db.models.base import Base
 
 
 class Status(Base):
-    __tablename__ = "status"
-
-    id = Column(Integer, primary_key=True, autoincrement=True)
-    name = Column(String(255), nullable=False)
+    name: Mapped[str] = mapped_column(String(255), nullable=False)
