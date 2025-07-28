@@ -1,10 +1,14 @@
 from sqlalchemy import Column, BigInteger, String, Integer, ForeignKey, TIMESTAMP
 from sqlalchemy.orm import relationship, Mapped, mapped_column
 
-from db.models.base import Base
+from db.models.author import Author
+from db.models.base_model import BaseModel
+from db.models.project import Project
+from db.models.session import Session
+from db.models.status import Status
 
 
-class Test(Base):
+class Test(BaseModel):
     name: Mapped[str] = mapped_column(String(1000), nullable=False)
     status_id: Mapped[int | None] = mapped_column(Integer, ForeignKey("status.id"))
     method_name: Mapped[str] = mapped_column(String(1000), nullable=False)

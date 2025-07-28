@@ -1,11 +1,11 @@
 class BaseCRUD:
-    def __init__(self, db_session, model):
-        self.db = db_session
+    def __init__(self, db_helper, model):
+        self.db_helper = db_helper
         self.model = model
 
-    def create(self, **kwargs):
+    def create(self, session, **kwargs):
         obj = self.model(**kwargs)
-        self.db.add(obj)
-        self.db.commit()
-        self.db.refresh(obj)
+        session.add(obj)
+        session.flush()
+        session.refresh(obj)
         return obj
