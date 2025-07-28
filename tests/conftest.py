@@ -8,15 +8,23 @@ from py_selenium_auto.browsers.browser_services import BrowserServices
 from py_selenium_auto_core.logging.logger import Logger
 from py_selenium_auto_core.utilities.root_path_helper import RootPathHelper
 
-from db.crud.test_crud import TestCRUD
 from db.db_halper.db_halper import DatabaseHelper
+from db.enums.status_enum import TestStatusEnum
+from db.utils.metadata_provider import MetadataProvider
+from db.utils.result_recorder import ResultRecorder
 from userinyerface.browsers.custom_startup import CustomStartup
 
 
 db_helper = DatabaseHelper(user="root", password="mypassword", host="localhost", port="3306", db="union_reporting")
 
-test_crud = TestCRUD(db_helper)
+
 _test_start_times = {}
+
+@pytest.hookimpl(hookwrapper=True)
+def pytest_runtest_setup(item):
+    _test_start_times[item.nodeid] = datetime.datetime.now()
+    yield
+
 
 @pytest.fixture(scope="session", autouse=True)
 def setup_session(request):
@@ -34,7 +42,13 @@ def setup_session(request):
 
     Logger.info("Setup startup config")
     BrowserServices.Instance.set_startup(CustomStartup())
+
     yield
+
+@pytest.fixture(scope="session")
+def session_metadata():
+    provider = MetadataProvider(db_helper)
+    return provider.get_or_create_metadata("userinyerface")
 
 
 @pytest.fixture(scope="function", autouse=True)
@@ -45,11 +59,6 @@ def setup_function(request: FixtureRequest):
         Logger.info("Closing browser")
         BrowserServices.Instance.browser.quit()
 
-@pytest.fixture(scope="function")
-def db_session():
-    with db_helper.session_scope() as session:
-        yield session
-
 
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
@@ -57,23 +66,18 @@ def pytest_runtest_makereport(item, call):
     rep = outcome.get_result()
 
     if rep.when == "call":
-        test_name = item.name
-        test_outcome = "passed" if rep.passed else "failed" if rep.failed else "skipped"
-        start = datetime.datetime.now()
+        status_enum = TestStatusEnum.from_pytest_report(rep)
+        start = _test_start_times.get(item.nodeid, datetime.datetime.now())
         end = datetime.datetime.now()
+        session_metadata = item._request.getfixturevalue("session_metadata")
 
-        with db_helper.session_scope() as session:
-            local_test_crud = TestCRUD(db_helper)
-            local_test_crud.create_test(
-                session=session,
-                name=test_name,
-                method_name=test_name,
-                status_id=1 if test_outcome == "passed" else 2,
-                start_time=start,
-                end_time=end,
-                project_id=1,
-                session_id=1,
-                env="test",
-                browser="chrome",
-                author_id=None,
-            )
+        recorder = ResultRecorder(db_helper)
+        recorder.save(
+            test_name=item.name,
+            method_name=item.nodeid,
+            status_enum=status_enum,
+            start=start,
+            end=end,
+            project_id=session_metadata.project_id,
+            session_id=session_metadata.session_id,
+        )
