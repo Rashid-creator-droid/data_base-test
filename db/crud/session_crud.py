@@ -12,10 +12,6 @@ class SessionCRUD(BaseCRUD):
         session_key = str(uuid.uuid4())
         created_time = datetime.datetime.now()
 
-        new_session = self.create(
-            session,
-            session_key=session_key,
-            build_number=build_number,
-            created_time=created_time,
-        )
+        new_session = self._create(session, session_key=session_key, build_number=build_number,
+                                   created_time=created_time)
         return new_session.id

@@ -9,15 +9,15 @@ from db.models.status import Status
 
 
 class Test(BaseModel):
-    name: Mapped[str] = mapped_column(String(1000), nullable=False)
+    name: Mapped[str] = mapped_column(String(10000), nullable=False)
     status_id: Mapped[int | None] = mapped_column(Integer, ForeignKey("status.id"))
-    method_name: Mapped[str] = mapped_column(String(1000), nullable=False)
-    project_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("project.id"))
-    session_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("session.id"))
+    method_name: Mapped[str] = mapped_column(String(10000), nullable=False)
+    project_id: Mapped[int] = mapped_column(BigInteger, ForeignKey("project.id"), nullable=False)
+    session_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("session.id"), nullable=False)
     start_time: Mapped[str | None] = mapped_column(TIMESTAMP)
     end_time: Mapped[str | None] = mapped_column(TIMESTAMP)
-    env: Mapped[str] = mapped_column(String(200), nullable=False)
-    browser: Mapped[str] = mapped_column(String(200), default="")
+    env: Mapped[str] = mapped_column(String(255), nullable=False)
+    browser: Mapped[str | None] = mapped_column(String(255))
     author_id: Mapped[int | None] = mapped_column(BigInteger, ForeignKey("author.id"))
 
     status: Mapped["Status"] = relationship("Status")

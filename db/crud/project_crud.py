@@ -11,5 +11,5 @@ class ProjectCRUD(BaseCRUD):
         if existing:
             return existing.id
 
-        new_project = self.create(session, name=name)
+        new_project = self._create(session, name=name)
         return new_project.id
