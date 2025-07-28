@@ -3,7 +3,7 @@ class BaseCRUD:
         self.db_helper = db_helper
         self.model = model
 
-    def create(self, session, **kwargs):
+    def _create(self, session, **kwargs):
         obj = self.model(**kwargs)
         session.add(obj)
         session.flush()
