@@ -1,7 +1,7 @@
 import datetime
 import platform
 
-from db.crud.test_crud import TestCRUD
+from db.crud.crud_test_halper import CRUDTestHelper
 from db.enums.status_enum import TestStatusEnum
 from db.utils.name_formater import TestNameFormatter
 
@@ -11,7 +11,7 @@ class ResultRecorder:
         self.db_helper = db_helper
         self.browser = browser
         self.author_id = author_id
-        self.test_crud = TestCRUD(db_helper)
+        self.test_crud = CRUDTestHelper(db_helper)
 
     def save(
         self,

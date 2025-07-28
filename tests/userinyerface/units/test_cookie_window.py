@@ -1,6 +1,6 @@
 import allure
 
-from tests.test_base import TestBase
+from tests.userinyerface.test_base import TestBase
 
 
 class TestCookieWindow(TestBase):

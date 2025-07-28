@@ -4,7 +4,7 @@ from db.crud.base_crud import BaseCRUD
 from db.models.session import Session
 
 
-class SessionCRUD(BaseCRUD):
+class CRUDSessionHelper(BaseCRUD):
     def __init__(self, db_helper):
         super().__init__(db_helper, Session)
 
