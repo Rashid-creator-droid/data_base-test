@@ -8,6 +8,7 @@ from py_selenium_auto.browsers.browser_services import BrowserServices
 from py_selenium_auto_core.logging.logger import Logger
 from py_selenium_auto_core.utilities.root_path_helper import RootPathHelper
 
+from db.config.json_loader import DataLoader
 from db.db_halper.db_halper import DatabaseHelper
 from db.enums.status_enum import TestStatusEnum
 from db.utils.metadata_provider import MetadataProvider
@@ -15,9 +16,14 @@ from db.utils.result_recorder import ResultRecorder
 from userinyerface.browsers.custom_startup import CustomStartup
 
 
-db_helper = DatabaseHelper(user="root", password="mypassword", host="localhost", port="3306", db="union_reporting")
-
-
+db_config = DataLoader().get_db_config()
+db_helper = DatabaseHelper(
+    user=db_config.user,
+    password=db_config.password,
+    host=db_config.host,
+    port=db_config.port,
+    db=db_config.db
+)
 _test_start_times = {}
 
 @pytest.hookimpl(hookwrapper=True)
