@@ -4,6 +4,7 @@ from db.models.test import Test
 from db.crud.base_crud import BaseCRUD
 from sqlalchemy import or_
 
+
 class CRUDTestHelper(BaseCRUD):
     def __init__(self, db_helper):
         super().__init__(db_helper, Test)
