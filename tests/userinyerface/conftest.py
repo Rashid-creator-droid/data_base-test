@@ -73,6 +73,7 @@ def pytest_runtest_makereport(item, call):
         project_id = item._request.getfixturevalue("project_metadata")
         db_helper = item._request.getfixturevalue("db_helper")
         session_id = item._request.getfixturevalue("session_metadata")
+        author_id = item._request.getfixturevalue("author_metadata")
 
         recorder = ResultRecorder(db_helper)
         recorder.save(
@@ -83,5 +84,6 @@ def pytest_runtest_makereport(item, call):
             end=end,
             project_id=project_id,
             session_id=session_id,
-            browser=BrowserServices.Instance.service_provider.settings_file().get("browserName")
+            browser=BrowserServices.Instance.service_provider.settings_file().get("browserName"),
+            author_id=author_id
         )

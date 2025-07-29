@@ -14,7 +14,7 @@ class DatabaseHelper:
             port=port,
             db=db
         )
-        self.engine = create_engine(self.database_url, echo=echo, future=True)
+        self.engine = create_engine(self.database_url, echo=True, future=True)
         self.SessionLocal = sessionmaker(
             autocommit=False,
             autoflush=False,

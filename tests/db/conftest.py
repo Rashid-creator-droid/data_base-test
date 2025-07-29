@@ -1,17 +1,6 @@
 import pytest
 
-from db.config.json_loader import DataLoader
 from db.crud.crud_test_halper import CRUDTestHelper
-
-
-
-@pytest.fixture(scope="session")
-def db_config():
-    return DataLoader().get_db_config()
-
-@pytest.fixture
-def test_crud(db_helper):
-    return CRUDTestHelper(db_helper)
 
 
 @pytest.fixture
