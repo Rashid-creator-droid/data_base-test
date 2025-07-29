@@ -1,15 +1,15 @@
-# Userinyerface Testing
+# Data Base Testing
 
 ## Description
 
-### This project is designed for automated testing of key Userinyerface pages:
+### This project is designed for automated testing of a database. It covers:
 
-- Cards
-- Help form
-- Cookie form
-- Main form
+- Adding a new entry
+- Processing test data
 
 ## Installation
+Before running the tests, you need to initialize a MySQL database and import the database dump from:
+https://github.com/tquality-education/db_task_dump.git
 
 ### Clone the repository:
 
@@ -60,42 +60,25 @@
 
 ```bash
     pytest
-``` 
-### Run tests by groups
-
-Tests are organized in the tests folder with subfolders:
-
-__units__ — unit tests
-
-__scenarios__ — scenario/integration tests
-
-You can run tests from a specific folder, for example:
-
-```bash
-    pytest tests/units
-``` 
-or
-```bash
-    pytest tests/scenarios
 ```
-to run only unit or scenario tests respectively.
 
-## Locale and Dialog Configuration
-The system locale is detected automatically to handle OS dialogs during file uploads.
-
-You need to add dialog window titles and button names for your locale in the configuration file test_data.json following this pattern:
+## Database Configuration and Author Data
+You need to add your database credentials and test author information
+to the database configuration file, following the example below:
 ```json
 {
-  "os_language": {
-    "ru": {
-      "dialog_title": "Открытие",
-      "edit": "Edit",
-      "open_button": "Открыть"
-    },
-    "en": {
-      "dialog_title": "Open",
-      "edit": "Edit",
-      "open_button": "Open"
+    "user": "db_user",
+    "password": "db_password",
+    "host": "localhost",
+    "port": "3306",
+    "db": "union_reporting",
+    "tests_folder": [
+        "userinyerface"
+    ],
+    "build_number": 0,
+    "author": {
+        "name": "user_example",
+        "email": "example@example.example",
+        "login": "example"
     }
-  }
 }
