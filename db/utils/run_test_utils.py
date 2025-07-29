@@ -5,6 +5,8 @@ from db.config.config import TEST_DIR_PATH
 
 
 class RunTestUtils:
+    _BASE_TESTS_FOLDER=
+
     def __init__(self):
         self.project_root = TEST_DIR_PATH
 
