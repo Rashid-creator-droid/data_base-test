@@ -45,7 +45,9 @@ def setup_session(request):
 @pytest.fixture(scope="session")
 def session_metadata(db_helper):
     provider = MetadataProvider(db_helper)
-    return provider.get_or_create_metadata("userinyerface")
+    conftest_path = os.path.abspath(__file__)
+    project_folder = os.path.basename(os.path.dirname(conftest_path))
+    return provider.get_or_create_metadata(project_folder)
 
 
 @pytest.fixture(scope="function", autouse=True)
