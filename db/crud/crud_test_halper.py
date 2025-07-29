@@ -62,8 +62,3 @@ class CRUDTestHelper(BaseCRUD):
             copied_tests.append(copied)
         session.flush()
         return copied_tests
-
-    @staticmethod
-    def delete_tests(tests: List[Test], session):
-        for test in tests:
-            session.delete(test)

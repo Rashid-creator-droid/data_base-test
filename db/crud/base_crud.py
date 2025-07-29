@@ -18,3 +18,6 @@ class BaseCRUD:
 
     def get_by_ids(self, session, ids: List[int]) -> List[Any]:
         return session.query(self.model).filter(self.model.id.in_(ids)).all()
+
+    def delete_by_ids(self, session, ids: list[int]):
+        session.query(self.model).filter(self.model.id.in_(ids)).delete(synchronize_session=False)
