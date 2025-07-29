@@ -3,7 +3,6 @@ from db.crud.crud_project_halper import CRUDProjectHelper
 from db.crud.crud_session_halper import CRUDSessionHelper
 
 
-
 class MetadataProvider:
     def __init__(self, db_helper):
         self.db_helper = db_helper
