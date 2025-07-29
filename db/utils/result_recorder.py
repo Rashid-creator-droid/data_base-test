@@ -7,9 +7,8 @@ from db.utils.name_formater import TestNameFormatter
 
 
 class ResultRecorder:
-    def __init__(self, db_helper, browser="chrome", author_id=None):
+    def __init__(self, db_helper, author_id=None):
         self.db_helper = db_helper
-        self.browser = browser
         self.author_id = author_id
         self.test_crud = CRUDTestHelper(db_helper)
 
@@ -22,6 +21,7 @@ class ResultRecorder:
         end: datetime.datetime,
         project_id: int,
         session_id: int,
+        browser: str,
     ):
         with self.db_helper.session_scope() as session:
             self.test_crud.create_test(
@@ -34,6 +34,6 @@ class ResultRecorder:
                 project_id=project_id,
                 session_id=session_id,
                 env=platform.node() or platform.system(),
-                browser=self.browser,
+                browser=browser,
                 author_id=self.author_id,
             )

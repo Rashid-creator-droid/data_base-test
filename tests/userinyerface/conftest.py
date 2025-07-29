@@ -80,4 +80,5 @@ def pytest_runtest_makereport(item, call):
             end=end,
             project_id=session_metadata.project_id,
             session_id=session_metadata.session_id,
+            browser=BrowserServices.Instance.service_provider.settings_file().get("browserName")
         )
