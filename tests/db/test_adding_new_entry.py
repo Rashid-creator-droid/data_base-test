@@ -1,7 +1,3 @@
-import os
-
-import pytest
-
 from db.config.json_loader import DataLoader
 from db.crud.crud_test_halper import CRUDTestHelper
 from db.utils.run_test_utils import RunTestUtils
@@ -9,14 +5,16 @@ from db.utils.run_test_utils import RunTestUtils
 
 class TestIntegrationSiteAndDB:
     def test_run_site_tests_and_check_db(self, db_helper):
+        test_crud = CRUDTestHelper(db_helper)
+
+        with db_helper.session_scope() as session:
+            count_before = session.query(test_crud.model).count()
+
         db_config = DataLoader().get_db_config()
         result = RunTestUtils().run_tests_from_list(db_config.tests_folder)
-        assert result == 0, "UI tests failed, aborting DB checks"
 
+        with db_helper.session_scope() as session:
+            count_after = session.query(test_crud.model).count()
 
-        # crud = CRUDTestHelper(db_helper)
-        #
-        # with db_helper.session_scope() as session:
-
-        #     test_data = crud.get_test_by_some_unique_field(session, "expected_value")
-        #     assert test_data is not None
+        assert result, "No tests were run"
+        assert count_after > count_before, "No new test records were added to the database"
