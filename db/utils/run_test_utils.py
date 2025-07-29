@@ -1,15 +1,18 @@
 import os
 import pytest
 
-from db.config.config import TEST_DIR_PATH
+from db.config.config import TESTS_DIR
 
 
 class RunTestUtils:
-    _BASE_TESTS_FOLDER=
 
     def __init__(self):
-        self.project_root = TEST_DIR_PATH
+        self.project_root = TESTS_DIR
 
-    def run_tests_in_folder(self, test_folder_name: str):
-        test_path = os.path.join(self.project_root, "tests", test_folder_name)
-        return pytest.main([test_path])
+    def run_tests_from_list(self, test_folders: list[str]):
+
+        if not test_folders:
+            raise ValueError("Folder list is empty")
+
+        test_paths = [os.path.join(self.project_root, folder) for folder in test_folders]
+        return pytest.main(test_paths)

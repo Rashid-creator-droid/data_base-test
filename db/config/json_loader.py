@@ -4,7 +4,7 @@ from typing import Optional
 from pydantic import TypeAdapter
 
 from db.config.config import DB_CONFIG_PATH
-from db.shemas.db_config import DBConfig
+from db.config.shemas.db_config import DBConfig
 
 
 class DataLoader:

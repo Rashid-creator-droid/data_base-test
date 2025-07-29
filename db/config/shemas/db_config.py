@@ -1,3 +1,5 @@
+from typing import List
+
 from pydantic import BaseModel
 
 class DBConfig(BaseModel):
@@ -6,3 +8,4 @@ class DBConfig(BaseModel):
     host: str
     port: str
     db: str
+    tests_folder: List[str]

@@ -1,6 +1,7 @@
+from db.config.shemas.metadata import Metadata
 from db.crud.crud_project_halper import CRUDProjectHelper
 from db.crud.crud_session_halper import CRUDSessionHelper
-from db.shemas.metadata import Metadata
+
 
 
 class MetadataProvider:
