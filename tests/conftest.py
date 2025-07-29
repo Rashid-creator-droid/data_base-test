@@ -3,22 +3,26 @@ import pytest
 from db.config.json_loader import DataLoader
 from db.crud.crud_test_halper import CRUDTestHelper
 from db.db_halper.db_halper import DatabaseHelper
+from db.utils.build_counter_util import BuildCounter
 from db.utils.metadata_provider import MetadataProvider
-from tests.userinyerface.units.build_counter_util import BuildCounter
 
 _test_start_times = {}
+
 
 @pytest.fixture(scope="session")
 def data_loader():
     return DataLoader()
 
+
 @pytest.fixture(scope="session")
 def db_config():
     return DataLoader().get_db_config()
 
+
 @pytest.fixture
 def test_crud(db_helper):
     return CRUDTestHelper(db_helper)
+
 
 @pytest.fixture(scope="session")
 def db_helper():
@@ -43,6 +47,7 @@ def session_metadata(db_helper, build_counter, data_loader):
     build_num = data_loader.increment_build_number()
     provider = MetadataProvider(db_helper)
     return provider.create_session(build_num)
+
 
 @pytest.fixture(scope="session")
 def author_metadata(db_helper, db_config):

@@ -3,6 +3,7 @@ from contextlib import contextmanager
 from sqlalchemy import create_engine
 from sqlalchemy.orm import sessionmaker, Session
 
+
 class DatabaseHelper:
     _DATABASE_URL = "mysql+pymysql://{user}:{password}@{host}:{port}/{db}"
 

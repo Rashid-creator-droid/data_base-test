@@ -1,8 +1,10 @@
 from datetime import datetime
 from typing import Optional, List
-from db.models.test import Test
-from db.crud.base_crud import BaseCRUD
+
 from sqlalchemy import or_
+
+from db.crud.base_crud import BaseCRUD
+from db.models.test import Test
 
 
 class CRUDTestHelper(BaseCRUD):
@@ -10,31 +12,30 @@ class CRUDTestHelper(BaseCRUD):
         super().__init__(db_helper, Test)
 
     def create_test(
-        self,
-        session,
-        name: str,
-        method_name: str,
-        status_id: int,
-        start_time: datetime,
-        end_time: datetime,
-        project_id: int,
-        session_id: int,
-        env: str,
-        browser: str,
-        author_id: Optional[int] = None,
+            self,
+            session,
+            name: str,
+            method_name: str,
+            status_id: int,
+            start_time: datetime,
+            end_time: datetime,
+            project_id: int,
+            session_id: int,
+            env: str,
+            browser: str,
+            author_id: Optional[int] = None,
     ):
         return self._create(session=session, name=name, method_name=method_name, status_id=status_id,
                             start_time=start_time, end_time=end_time, project_id=project_id, session_id=session_id,
                             env=env, browser=browser, author_id=author_id)
 
-
     def get_tests_with_repeated_digits(self, session):
         repeated_patterns = [f"%{d}{d}%" for d in range(10)]
         like_filters = [Test.id.like(pattern) for pattern in repeated_patterns]
 
-        return session.query(self.model)\
-            .filter(or_(*like_filters))\
-            .limit(10)\
+        return session.query(self.model) \
+            .filter(or_(*like_filters)) \
+            .limit(10) \
             .all()
 
     @staticmethod

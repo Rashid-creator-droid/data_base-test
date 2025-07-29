@@ -1,6 +1,6 @@
+import datetime
 import logging
 import os
-import datetime
 
 import pytest
 from _pytest.fixtures import FixtureRequest
@@ -13,7 +13,6 @@ from db.enums.status_enum import TestStatusEnum
 from db.utils.metadata_provider import MetadataProvider
 from db.utils.result_recorder import ResultRecorder
 from userinyerface.browsers.custom_startup import CustomStartup
-
 
 _test_start_times = {}
 

@@ -15,6 +15,6 @@ class TestProcessingTestData:
             for test in updated_tests:
                 expected = expected_data.get(test.id)
                 assert expected is not None, f"Unexpected test ID: {test.id}"
-                assert test.start_time == expected["start_time"], f"Start time mismatch for test ID {test.id}"
-                assert test.end_time == expected["end_time"], f"End time mismatch for test ID {test.id}"
-                assert test.status_id == expected["status_id"], f"Status ID mismatch for test ID {test.id}"
+                assert test.start_time == expected.start_time, f"Start time mismatch for test ID {test.id}"
+                assert test.end_time == expected.end_time, f"End time mismatch for test ID {test.id}"
+                assert test.status_id == expected.status_id, f"Status ID mismatch for test ID {test.id}"

@@ -1,5 +1,6 @@
 from enum import Enum
 
+
 class TestStatusEnum(int, Enum):
     PASSED = 1
     FAILED = 2

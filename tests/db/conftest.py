@@ -13,6 +13,7 @@ def project_metadata(db_helper):
     project_folder = os.path.basename(os.path.dirname(conftest_path))
     return provider.get_or_create_project(project_folder)
 
+
 @pytest.fixture
 def test_count_before_after(db_helper):
     test_crud = CRUDTestHelper(db_helper)

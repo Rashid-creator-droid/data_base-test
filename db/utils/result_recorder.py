@@ -12,16 +12,16 @@ class ResultRecorder:
         self.test_crud = CRUDTestHelper(db_helper)
 
     def save(
-        self,
-        test_name: str,
-        method_name: str,
-        status_enum: TestStatusEnum,
-        start: datetime.datetime,
-        end: datetime.datetime,
-        project_id: int,
-        session_id: int,
-        browser: str,
-        author_id: int = None,
+            self,
+            test_name: str,
+            method_name: str,
+            status_enum: TestStatusEnum,
+            start: datetime.datetime,
+            end: datetime.datetime,
+            project_id: int,
+            session_id: int,
+            browser: str,
+            author_id: int = None,
     ):
         with self.db_helper.session_scope() as session:
             self.test_crud.create_test(

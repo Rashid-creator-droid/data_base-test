@@ -1,7 +1,6 @@
-
+from db.crud.crud_author_halper import CRUDAuthorHelper
 from db.crud.crud_project_halper import CRUDProjectHelper
 from db.crud.crud_session_halper import CRUDSessionHelper
-from db.crud.crud_author_halper import CRUDAuthorHelper
 
 
 class MetadataProvider:

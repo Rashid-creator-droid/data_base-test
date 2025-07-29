@@ -1,16 +1,16 @@
 {
-    "user": "root",
-    "password": "mypassword",
-    "host": "localhost",
-    "port": "3306",
-    "db": "union_reporting",
-    "tests_folder": [
-        "userinyerface"
-    ],
-    "build_number": 17,
-    "author": {
-        "name": "user",
-        "email": "val@val.val",
-        "login": "val"
-    }
+  "user": "root",
+  "password": "mypassword",
+  "host": "localhost",
+  "port": "3306",
+  "db": "union_reporting",
+  "tests_folder": [
+    "userinyerface"
+  ],
+  "build_number": 21,
+  "author": {
+    "name": "user",
+    "email": "val@val.val",
+    "login": "val"
+  }
 }
