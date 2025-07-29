@@ -4,7 +4,7 @@ from db.config.json_loader import DataLoader
 from db.crud.crud_test_halper import CRUDTestHelper
 from db.db_halper.db_halper import DatabaseHelper
 from db.utils.metadata_provider import MetadataProvider
-
+from tests.userinyerface.units.build_counter_util import BuildCounter
 
 _test_start_times = {}
 
@@ -35,13 +35,7 @@ def db_helper():
 
 @pytest.fixture(scope="session")
 def build_counter():
-    class Counter:
-        def __init__(self):
-            self.current = 0
-        def next(self):
-            self.current += 1
-            return self.current
-    return Counter()
+    return BuildCounter()
 
 
 @pytest.fixture(scope="session")
