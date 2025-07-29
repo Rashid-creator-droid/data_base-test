@@ -8,6 +8,7 @@ from py_selenium_auto.browsers.browser_services import BrowserServices
 from py_selenium_auto_core.logging.logger import Logger
 from py_selenium_auto_core.utilities.root_path_helper import RootPathHelper
 
+from db.enums.report_phase import ReportPhase
 from db.enums.status_enum import TestStatusEnum
 from db.utils.metadata_provider import MetadataProvider
 from db.utils.result_recorder import ResultRecorder
@@ -64,7 +65,7 @@ def pytest_runtest_makereport(item, call):
     outcome = yield
     rep = outcome.get_result()
 
-    if rep.when == "call":
+    if rep.when == ReportPhase.CALL.value:
         status_enum = TestStatusEnum.from_pytest_report(rep)
         start = _test_start_times.get(item.nodeid, datetime.datetime.now())
         end = datetime.datetime.now()
