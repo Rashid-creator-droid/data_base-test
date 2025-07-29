@@ -9,3 +9,4 @@ class DBConfig(BaseModel):
     port: str
     db: str
     tests_folder: List[str]
+    build_number: int

@@ -43,12 +43,13 @@ def setup_session(request):
 
     yield
 
+
 @pytest.fixture(scope="session")
-def session_metadata(db_helper):
+def project_metadata(db_helper):
     provider = MetadataProvider(db_helper)
     conftest_path = os.path.abspath(__file__)
     project_folder = os.path.basename(os.path.dirname(conftest_path))
-    return provider.get_or_create_metadata(project_folder)
+    return provider.get_or_create_project(project_folder)
 
 
 @pytest.fixture(scope="function", autouse=True)
@@ -69,8 +70,9 @@ def pytest_runtest_makereport(item, call):
         status_enum = TestStatusEnum.from_pytest_report(rep)
         start = _test_start_times.get(item.nodeid, datetime.datetime.now())
         end = datetime.datetime.now()
-        session_metadata = item._request.getfixturevalue("session_metadata")
+        project_id = item._request.getfixturevalue("project_metadata")
         db_helper = item._request.getfixturevalue("db_helper")
+        session_id = item._request.getfixturevalue("session_metadata")
 
         recorder = ResultRecorder(db_helper)
         recorder.save(
@@ -79,7 +81,7 @@ def pytest_runtest_makereport(item, call):
             status_enum=status_enum,
             start=start,
             end=end,
-            project_id=session_metadata.project_id,
-            session_id=session_metadata.session_id,
+            project_id=project_id,
+            session_id=session_id,
             browser=BrowserServices.Instance.service_provider.settings_file().get("browserName")
         )

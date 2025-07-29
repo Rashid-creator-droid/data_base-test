@@ -1,4 +1,4 @@
-from db.config.shemas.metadata import Metadata
+
 from db.crud.crud_project_halper import CRUDProjectHelper
 from db.crud.crud_session_halper import CRUDSessionHelper
 
@@ -9,8 +9,12 @@ class MetadataProvider:
         self.project_crud = CRUDProjectHelper(db_helper)
         self.session_crud = CRUDSessionHelper(db_helper)
 
-    def get_or_create_metadata(self, project_name: str, build_number: int = 1) -> Metadata:
+    def get_or_create_project(self, project_name: str):
         with self.db_helper.session_scope() as session:
             project_id = self.project_crud.get_or_create_project(session, name=project_name)
+            return project_id
+
+    def create_session(self, build_number: int):
+        with self.db_helper.session_scope() as session:
             session_id = self.session_crud.create_session(session, build_number=build_number)
-            return Metadata(project_id=project_id, session_id=session_id)
+            return session_id

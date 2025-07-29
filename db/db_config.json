@@ -1,10 +1,11 @@
 {
-  "user": "root",
-  "password": "mypassword",
-  "host": "localhost",
-  "port": "3306",
-  "db": "union_reporting",
-  "tests_folder": [
-    "userinyerface"
-  ]
+    "user": "root",
+    "password": "mypassword",
+    "host": "localhost",
+    "port": "3306",
+    "db": "union_reporting",
+    "tests_folder": [
+        "userinyerface"
+    ],
+    "build_number": 2
 }

@@ -1,10 +1,8 @@
-import os
-
 import pytest
 
 from db.config.json_loader import DataLoader
 from db.crud.crud_test_halper import CRUDTestHelper
-from db.utils.metadata_provider import MetadataProvider
+
 
 
 @pytest.fixture(scope="session")
@@ -14,13 +12,6 @@ def db_config():
 @pytest.fixture
 def test_crud(db_helper):
     return CRUDTestHelper(db_helper)
-
-@pytest.fixture(scope="session")
-def session_metadata(db_helper):
-    provider = MetadataProvider(db_helper)
-    conftest_path = os.path.abspath(__file__)
-    project_folder = os.path.basename(os.path.dirname(conftest_path))
-    return provider.get_or_create_metadata(project_folder)
 
 
 @pytest.fixture
