@@ -3,7 +3,7 @@ from typing import Optional, List
 
 from faker import Faker
 
-from userinyerface.models.schemas import UserFields
+from userinyerface.models.user import UserFields
 
 
 class FakeUserFactory:
