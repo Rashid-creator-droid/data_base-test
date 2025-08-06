@@ -45,14 +45,11 @@ def build_counter():
 @pytest.fixture(scope="session")
 def session_metadata(db_helper, build_counter, data_loader):
     build_num = data_loader.increment_build_number()
-    provider = MetadataProvider(db_helper)
+    provider = MetadataProvider()
     return provider.create_session(build_num)
 
 
 @pytest.fixture(scope="session")
 def author_metadata(db_helper, db_config):
-    author_name = db_config.author.name
-    author_email = db_config.author.email
-    author_login = db_config.author.login
-    provider = MetadataProvider(db_helper)
-    return provider.get_or_create_author(author_name, author_email, author_login)
+    provider = MetadataProvider()
+    return provider.get_or_create_author()

@@ -5,7 +5,7 @@ from userinyerface.configurations.configuration import Configuration
 from userinyerface.configurations.test_data_loader import DataLoader
 from userinyerface.forms.main_form import MainForm
 from userinyerface.forms.start_page import StartPage
-from userinyerface.models.schemas import DataTest
+from userinyerface.models.data_test import DataTest
 
 
 class TestBase:

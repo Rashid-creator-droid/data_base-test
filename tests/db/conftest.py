@@ -39,22 +39,11 @@ def delete_test(db_helper, test_crud, test_id):
 
 def pytest_generate_tests(metafunc):
     if 'test_id' in metafunc.fixturenames:
-        db_config = DataLoader().get_db_config()
-        helper = DatabaseHelper(
-            user=db_config.user,
-            password=db_config.password,
-            host=db_config.host,
-            port=db_config.port,
-            db=db_config.db
-        )
-        author_name = db_config.author.name
-        author_email = db_config.author.email
-        author_login = db_config.author.login
-        provider = MetadataProvider(helper)
+        provider = MetadataProvider()
         conftest_path = os.path.abspath(__file__)
         project_folder = os.path.basename(os.path.dirname(conftest_path))
         test_copied = TestCopier().copy_tests(
-            author_id=provider.get_or_create_author(author_name, author_email, author_login),
+            author_id=provider.get_or_create_author(),
             project_id=provider.get_or_create_project(project_folder)
         )
         metafunc.parametrize("test_id", test_copied)

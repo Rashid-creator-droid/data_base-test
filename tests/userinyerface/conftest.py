@@ -45,7 +45,7 @@ def setup_session(request):
 
 @pytest.fixture(scope="session")
 def project_metadata(db_helper):
-    provider = MetadataProvider(db_helper)
+    provider = MetadataProvider()
     conftest_path = os.path.abspath(__file__)
     project_folder = os.path.basename(os.path.dirname(conftest_path))
     return provider.get_or_create_project(project_folder)
@@ -59,32 +59,30 @@ def setup_function(request: FixtureRequest):
         Logger.info("Closing browser")
         BrowserServices.Instance.browser.quit()
 
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
-    yield
-# @pytest.hookimpl(hookwrapper=True)
-# def pytest_runtest_makereport(item, call):
-#     outcome = yield
-#     rep = outcome.get_result()
-#
-#     if rep.when == ReportPhase.CALL.value:
-#         status_enum = TestStatusEnum.from_pytest_report(rep)
-#         start = _test_start_times.get(item.nodeid, datetime.datetime.now())
-#         end = datetime.datetime.now()
-#         project_id = item._request.getfixturevalue("project_metadata")
-#         db_helper = item._request.getfixturevalue("db_helper")
-#         session_id = item._request.getfixturevalue("session_metadata")
-#         author_id = item._request.getfixturevalue("author_metadata")
-#
-#         recorder = ResultRecorder(db_helper)
-#         recorder.save(
-#             test_name=item.name,
-#             method_name=item.nodeid,
-#             status_enum=status_enum,
-#             start=start,
-#             end=end,
-#             project_id=project_id,
-#             session_id=session_id,
-#             browser=BrowserServices.Instance.service_provider.settings_file().get("browserName"),
-#             author_id=author_id
-#         )
+    outcome = yield
+    rep = outcome.get_result()
+
+    if rep.when == ReportPhase.CALL.value:
+        status_enum = TestStatusEnum.from_pytest_report(rep)
+        start = _test_start_times.get(item.nodeid, datetime.datetime.now())
+        end = datetime.datetime.now()
+        project_id = item._request.getfixturevalue("project_metadata")
+        db_helper = item._request.getfixturevalue("db_helper")
+        session_id = item._request.getfixturevalue("session_metadata")
+        author_id = item._request.getfixturevalue("author_metadata")
+
+        recorder = ResultRecorder(db_helper)
+        recorder.save(
+            test_name=item.name,
+            method_name=item.nodeid,
+            status_enum=status_enum,
+            start=start,
+            end=end,
+            project_id=project_id,
+            session_id=session_id,
+            browser=BrowserServices.Instance.service_provider.settings_file().get("browserName"),
+            author_id=author_id
+        )
