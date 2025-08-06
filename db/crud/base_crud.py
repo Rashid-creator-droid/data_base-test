@@ -16,8 +16,8 @@ class BaseCRUD:
     def count(self, session):
         return session.query(self.model).count()
 
-    def get_by_ids(self, session, ids: List[int]) -> List[Any]:
-        return session.query(self.model).filter(self.model.id.in_(ids)).all()
+    def get_by_id(self, session, test_id: int) -> Any:
+        return session.query(self.model).filter(self.model.id == test_id).one_or_none()
 
-    def delete_by_ids(self, session, ids: list[int]):
-        session.query(self.model).filter(self.model.id.in_(ids)).delete(synchronize_session=False)
+    def delete_by_id(self, session, test_id: int):
+        session.query(self.model).filter(self.model.id == test_id).delete(synchronize_session=False)

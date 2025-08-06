@@ -3,6 +3,7 @@ import os
 import pytest
 
 from db.crud.crud_test_halper import CRUDTestHelper
+from db.utils.copire_stest_util import TestCopier
 from db.utils.metadata_provider import MetadataProvider
 
 
@@ -29,16 +30,15 @@ def test_count_before_after(db_helper):
 
 
 @pytest.fixture
-def copied_tests(db_helper, project_metadata, author_metadata, test_crud):
-    project_id = project_metadata
-    author_id = author_metadata
+def delete_test(db_helper, project_metadata, author_metadata, test_crud):
+
+    yield
 
     with db_helper.session_scope() as session:
-        tests = test_crud.get_tests_with_repeated_digits(session)
-        copied = test_crud.copy_tests_with_new_metadata(session, tests, project_id, author_id)
-        copied_ids = [test.id for test in copied]
+        test_crud.delete_by_id(session, test_id)
 
-    yield copied_ids
+def pytest_generate_tests(metafunc):
+    if 'test_id' in metafunc.fixturenames:
+        test_copied = TestCopier().copy_tests(author_id=1, project_id=1)
 
-    with db_helper.session_scope() as session:
-        test_crud.delete_by_ids(session, copied_ids)
+        metafunc.parametrize("test_id", test_copied)

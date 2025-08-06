@@ -1,6 +1,6 @@
 {
-    "user": "db_user",
-    "password": "db_password",
+    "user": "root",
+    "password": "mypassword",
     "host": "localhost",
     "port": "3306",
     "db": "union_reporting",
