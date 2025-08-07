@@ -5,6 +5,15 @@ from db.enums.status_enum import TestStatusEnum
 from db.utils.result_recorder import ResultRecorder
 
 
+def pytest_addoption(parser):
+    parser.addoption("--test-id", action="store", default=None, help="Test ID for simulated test")
+
+
+@pytest.fixture
+def test_id(request):
+    return int(request.config.getoption("--test-id"))
+
+
 @pytest.hookimpl(hookwrapper=True)
 def pytest_runtest_makereport(item, call):
     outcome = yield

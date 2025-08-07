@@ -37,6 +37,7 @@ class ResultRecorder:
                 browser=browser,
                 author_id=author_id,
             )
+
     def update(
             self,
             test_id: int,

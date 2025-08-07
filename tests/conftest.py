@@ -6,10 +6,7 @@ from db.config.json_loader import DataLoader
 from db.crud.crud_test_halper import CRUDTestHelper
 from db.db_halper.db_halper import DatabaseHelper
 from db.utils.build_counter_util import BuildCounter
-from db.utils.collector_test_util import UITestCollector
-from db.utils.copire_stest_util import TestCopier
 from db.utils.metadata_provider import MetadataProvider
-
 
 _test_start_times = {}
 
@@ -58,24 +55,6 @@ def session_metadata(db_helper, build_counter, data_loader):
 def author_metadata(db_helper, db_config):
     provider = MetadataProvider()
     return provider.get_or_create_author()
-
-
-def pytest_generate_tests(metafunc):
-    if 'ui_test_path' in metafunc.fixturenames:
-        folders = DataLoader().get_db_config().tests_folder
-        test_paths = UITestCollector(folders).collect_tests()
-        if not test_paths:
-            pytest.skip("No UI tests found to parametrize")
-        metafunc.parametrize("ui_test_path", test_paths)
-
-
-def pytest_addoption(parser):
-    parser.addoption("--test-id", action="store", default=None, help="Test ID for simulated test")
-
-
-@pytest.fixture
-def test_id(request):
-    return int(request.config.getoption("--test-id"))
 
 
 @pytest.fixture(scope="session")

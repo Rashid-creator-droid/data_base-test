@@ -1,5 +1,5 @@
-import subprocess
 import os
+import subprocess
 from typing import List
 
 from db.config.config import TESTS_DIR

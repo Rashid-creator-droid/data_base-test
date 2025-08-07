@@ -8,8 +8,8 @@ class TestProcessingTestData:
 
             result = RunTestUtils().run_mock_test(mock_test_path, test_id)
             assert result.returncode in (0, 1), "Mock test execution failed"
-            updated_tests = test_crud.get_by_id(session, test_id)
 
+            updated_tests = test_crud.get_by_id(session, test_id)
             assert updated_tests.start_time == tests_before_update.start_time, f"Start time mismatch for test ID {test_id}"
             assert updated_tests.end_time == tests_before_update.end_time, f"End time mismatch for test ID {test_id}"
             assert updated_tests.status_id == tests_before_update.status_id, f"Status ID mismatch for test ID {test_id}"

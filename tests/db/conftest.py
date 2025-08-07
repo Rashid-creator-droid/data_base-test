@@ -4,7 +4,6 @@ import pytest
 
 from db.config.json_loader import DataLoader
 from db.crud.crud_test_halper import CRUDTestHelper
-from db.enums.status_enum import TestStatusEnum
 from db.utils.collector_test_util import UITestCollector
 from db.utils.copire_stest_util import TestCopier
 from db.utils.metadata_provider import MetadataProvider
@@ -39,7 +38,6 @@ def delete_test(db_helper, test_crud, test_id):
         test_crud.delete_by_id(session, test_id)
 
 
-
 @pytest.fixture(autouse=True)
 def mock_test_path():
     return "mock_test"
@@ -55,3 +53,9 @@ def pytest_generate_tests(metafunc):
             project_id=provider.get_or_create_project(project_folder)
         )
         metafunc.parametrize("test_id", test_copied)
+    if 'ui_test_path' in metafunc.fixturenames:
+        folders = DataLoader().get_db_config().tests_folder
+        test_paths = UITestCollector(folders).collect_tests()
+        if not test_paths:
+            pytest.skip("No UI tests found to parametrize")
+        metafunc.parametrize("ui_test_path", test_paths)

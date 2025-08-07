@@ -1,4 +1,5 @@
 from typing import Optional
+
 from sqlalchemy.orm import Session as SASession
 
 from db.crud.base_crud import BaseCRUD
@@ -10,11 +11,11 @@ class CRUDAuthorHelper(BaseCRUD[Author]):
         super().__init__(db_helper, Author)
 
     def get_or_create_author(
-        self,
-        db_session: SASession,
-        name: str,
-        email: str,
-        login: str
+            self,
+            db_session: SASession,
+            name: str,
+            email: str,
+            login: str
     ) -> int:
         existing: Optional[Author] = db_session.query(self.model).filter_by(name=name).first()
         if existing:

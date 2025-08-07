@@ -1,8 +1,11 @@
 from typing import TypeVar, Generic, Type
+
 from sqlalchemy.orm import Session
+
 from db.models.base_model import BaseModel
 
 T = TypeVar("T", bound=BaseModel)
+
 
 class BaseCRUD(Generic[T]):
     def __init__(self, db_helper, model: Type[T]):
