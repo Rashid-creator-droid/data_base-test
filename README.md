@@ -64,21 +64,10 @@ https://github.com/tquality-education/db_task_dump.git
 
 ## Database Configuration and Author Data
 You need to add your database credentials and test author information
-to the database configuration file, following the example below:
-```json
-{
-    "user": "db_user",
-    "password": "db_password",
-    "host": "localhost",
-    "port": "3306",
-    "db": "union_reporting",
-    "tests_folder": [
-        "userinyerface"
-    ],
-    "build_number": 0,
-    "author": {
-        "name": "user_example",
-        "email": "example@example.example",
-        "login": "example"
-    }
-}
+to the database configuration file .env, following the example below:
+```ENV
+DB_USER=USER
+DB_PASSWORD=password
+DB_HOST=localhost
+DB_PORT=3306
+DB_NAME=union_reporting
