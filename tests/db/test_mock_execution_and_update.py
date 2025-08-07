@@ -1,5 +1,3 @@
-import pytest
-
 from db.utils.executor_mock_utils import ExecutorMockUtils
 
 
