@@ -11,7 +11,7 @@ def pytest_addoption(parser):
 
 @pytest.fixture
 def test_id(request):
-    return int(request.config.getoption("--test-id"))
+    return int(request.db_config.getoption("--test-id"))
 
 
 @pytest.hookimpl(hookwrapper=True)

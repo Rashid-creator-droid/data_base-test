@@ -1,8 +1,4 @@
-from typing import List
-
 from pydantic import BaseModel
-
-from db.config.shemas.author import AuthorInfo
 
 
 class DBConfig(BaseModel):
@@ -11,6 +7,3 @@ class DBConfig(BaseModel):
     host: str
     port: str
     db: str
-    tests_folder: List[str]
-    build_number: int
-    author: AuthorInfo

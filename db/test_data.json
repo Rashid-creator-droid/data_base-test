@@ -1,0 +1,11 @@
+{
+    "tests_folder": [
+        "userinyerface"
+    ],
+    "build_number": 57,
+    "author": {
+        "name": "example",
+        "email": "example@example.example",
+        "login": "example"
+    }
+}

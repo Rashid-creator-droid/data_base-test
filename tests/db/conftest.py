@@ -54,7 +54,7 @@ def pytest_generate_tests(metafunc):
         )
         metafunc.parametrize("test_id", test_copied)
     if 'ui_test_path' in metafunc.fixturenames:
-        folders = DataLoader().get_db_config().tests_folder
+        folders = DataLoader().get_test_data().tests_folder
         test_paths = UITestCollector(folders).collect_tests()
         if not test_paths:
             pytest.skip("No UI tests found to parametrize")

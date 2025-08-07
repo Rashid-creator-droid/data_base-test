@@ -4,7 +4,6 @@ from tests.userinyerface.test_base import TestBase
 
 
 class TestCookieWindow(TestBase):
-
     def test_cookie_window(self):
         with allure.step("Go to the main form"):
             main_form = self.open_main_form_from_start()

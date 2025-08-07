@@ -2,6 +2,7 @@ import os
 
 import pytest
 
+from db.config.env_loader import EnvLoader
 from db.config.json_loader import DataLoader
 from db.crud.crud_test_halper import CRUDTestHelper
 from db.db_halper.db_halper import DatabaseHelper
@@ -18,7 +19,7 @@ def data_loader():
 
 @pytest.fixture(scope="session")
 def db_config():
-    return DataLoader().get_db_config()
+    return DataLoader().get_test_data()
 
 
 @pytest.fixture
@@ -28,7 +29,7 @@ def test_crud(db_helper):
 
 @pytest.fixture(scope="session")
 def db_helper():
-    db_config = DataLoader().get_db_config()
+    db_config = EnvLoader.get_db_config()
     helper = DatabaseHelper(
         user=db_config.user,
         password=db_config.password,
