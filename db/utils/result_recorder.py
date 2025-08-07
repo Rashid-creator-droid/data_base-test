@@ -37,3 +37,18 @@ class ResultRecorder:
                 browser=browser,
                 author_id=author_id,
             )
+    def update(
+            self,
+            test_id: int,
+            status_enum: TestStatusEnum,
+            project_id: int,
+            author_id: int = None,
+    ):
+        with self.db_helper.session_scope() as session:
+            self.test_crud.update_test_metadata_by_id(
+                test_id=test_id,
+                session=session,
+                new_status_id=status_enum.value,
+                new_project_id=project_id,
+                new_author_id=author_id,
+            )

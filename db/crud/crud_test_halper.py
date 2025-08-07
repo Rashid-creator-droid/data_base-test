@@ -70,3 +70,25 @@ class CRUDTestHelper(BaseCRUD[Test]):
             copied_tests.append(copied)
         session.flush()
         return copied_tests
+
+    def update_test_metadata_by_id(
+            self,
+            session: Session,
+            test_id: int,
+            new_status_id: Optional[int] = None,
+            new_project_id: Optional[int] = None,
+            new_author_id: Optional[int] = None
+    ) -> Optional[Test]:
+        test = self.get_by_id(session, test_id)
+        if not test:
+            return None
+
+        if new_status_id is not None:
+            test.status_id = new_status_id
+        if new_project_id is not None:
+            test.project_id = new_project_id
+        if new_author_id is not None:
+            test.author_id = new_author_id
+
+        session.add(test)
+        return test

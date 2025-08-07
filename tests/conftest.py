@@ -61,18 +61,26 @@ def author_metadata(db_helper, db_config):
 
 
 def pytest_generate_tests(metafunc):
-    if 'test_id' in metafunc.fixturenames:
-        provider = MetadataProvider()
-        conftest_path = os.path.abspath(__file__)
-        project_folder = os.path.basename(os.path.dirname(conftest_path))
-        test_copied = TestCopier().copy_tests(
-            author_id=provider.get_or_create_author(),
-            project_id=provider.get_or_create_project(project_folder)
-        )
-        metafunc.parametrize("test_id", test_copied)
     if 'ui_test_path' in metafunc.fixturenames:
         folders = DataLoader().get_db_config().tests_folder
         test_paths = UITestCollector(folders).collect_tests()
         if not test_paths:
             pytest.skip("No UI tests found to parametrize")
         metafunc.parametrize("ui_test_path", test_paths)
+
+
+def pytest_addoption(parser):
+    parser.addoption("--test-id", action="store", default=None, help="Test ID for simulated test")
+
+
+@pytest.fixture
+def test_id(request):
+    return int(request.config.getoption("--test-id"))
+
+
+@pytest.fixture(scope="session")
+def project_metadata(db_helper):
+    provider = MetadataProvider()
+    conftest_path = os.path.abspath(__file__)
+    project_folder = os.path.basename(os.path.dirname(conftest_path))
+    return provider.get_or_create_project(project_folder)

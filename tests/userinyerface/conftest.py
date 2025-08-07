@@ -43,12 +43,6 @@ def setup_session(request):
     yield
 
 
-@pytest.fixture(scope="session")
-def project_metadata(db_helper):
-    provider = MetadataProvider()
-    conftest_path = os.path.abspath(__file__)
-    project_folder = os.path.basename(os.path.dirname(conftest_path))
-    return provider.get_or_create_project(project_folder)
 
 
 @pytest.fixture(scope="function", autouse=True)
