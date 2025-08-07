@@ -1,7 +1,6 @@
 from typing import List
 
 from db.config.env_loader import EnvLoader
-from db.config.json_loader import DataLoader
 from db.crud.crud_test_halper import CRUDTestHelper
 from db.db_halper.db_halper import DatabaseHelper
 
