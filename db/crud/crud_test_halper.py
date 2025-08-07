@@ -1,5 +1,6 @@
-from datetime import datetime
+import datetime
 from typing import Optional, List
+
 
 from sqlalchemy import or_
 from sqlalchemy.orm import Session
@@ -74,10 +75,10 @@ class CRUDTestHelper(BaseCRUD[Test]):
     def update_test_metadata_by_id(
             self,
             session: Session,
+            start_time: datetime,
+            end_time: datetime,
             test_id: int,
             new_status_id: Optional[int] = None,
-            new_project_id: Optional[int] = None,
-            new_author_id: Optional[int] = None
     ) -> Optional[Test]:
         test = self.get_by_id(session, test_id)
         if not test:
@@ -85,10 +86,9 @@ class CRUDTestHelper(BaseCRUD[Test]):
 
         if new_status_id is not None:
             test.status_id = new_status_id
-        if new_project_id is not None:
-            test.project_id = new_project_id
-        if new_author_id is not None:
-            test.author_id = new_author_id
+
+        test.start_time = start_time
+        test.end_time = end_time
 
         session.add(test)
         return test

@@ -30,17 +30,25 @@ def test_count_before_after(db_helper):
         count_after = test_crud.count(session)
         assert count_after > count_before, "No new test records were added"
 
+@pytest.fixture()
+def get_end_time(db_helper, test_crud, test_id):
+    with db_helper.session_scope() as session:
+        time_end = test_crud.get_by_id(session, test_id).end_time
+    yield time_end
+
+
+@pytest.fixture()
+def get_start_time(db_helper, test_crud, test_id):
+    with db_helper.session_scope() as session:
+        time_start = test_crud.get_by_id(session, test_id).start_time
+    yield time_start
+
 
 @pytest.fixture()
 def delete_test(db_helper, test_crud, test_id):
     yield
     with db_helper.session_scope() as session:
         test_crud.delete_by_id(session, test_id)
-
-
-@pytest.fixture(autouse=True)
-def mock_test_path():
-    return "mock_test"
 
 
 def pytest_generate_tests(metafunc):

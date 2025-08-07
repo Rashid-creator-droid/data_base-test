@@ -9,3 +9,4 @@ class TestData(BaseModel):
     tests_folder: List[str]
     build_number: int
     author: AuthorInfo
+    mock_test_folder: str

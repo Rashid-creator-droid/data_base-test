@@ -1,4 +1,4 @@
-from sqlalchemy import BigInteger, String, Integer, ForeignKey, TIMESTAMP
+from sqlalchemy import BigInteger, String, Integer, ForeignKey, TIMESTAMP, DateTime
 from sqlalchemy.orm import relationship, Mapped, mapped_column
 
 from db.models.author import Author

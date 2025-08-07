@@ -2,6 +2,7 @@
     "tests_folder": [
         "userinyerface"
     ],
+    "mock_test_folder": "mock_test",
     "build_number": 60,
     "author": {
         "name": "example",

@@ -45,6 +45,11 @@ def build_counter():
     return BuildCounter()
 
 
+@pytest.fixture(autouse=True)
+def mock_test_path():
+    return DataLoader().get_test_data().mock_test_folder
+
+
 @pytest.fixture(scope="session")
 def session_metadata(db_helper, build_counter, data_loader):
     build_num = data_loader.increment_build_number()
