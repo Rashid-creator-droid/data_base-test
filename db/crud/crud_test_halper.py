@@ -2,18 +2,19 @@ from datetime import datetime
 from typing import Optional, List
 
 from sqlalchemy import or_
+from sqlalchemy.orm import Session
 
 from db.crud.base_crud import BaseCRUD
 from db.models.test import Test
 
 
-class CRUDTestHelper(BaseCRUD):
+class CRUDTestHelper(BaseCRUD[Test]):
     def __init__(self, db_helper):
         super().__init__(db_helper, Test)
 
     def create_test(
             self,
-            session,
+            session: Session,
             name: str,
             method_name: str,
             status_id: int,
@@ -24,27 +25,33 @@ class CRUDTestHelper(BaseCRUD):
             env: str,
             browser: str,
             author_id: Optional[int] = None,
-    ):
-        return self._create(session=session, name=name, method_name=method_name, status_id=status_id,
-                            start_time=start_time, end_time=end_time, project_id=project_id, session_id=session_id,
-                            env=env, browser=browser, author_id=author_id)
+    ) -> Test:
+        return self._create(
+            session=session,
+            name=name,
+            method_name=method_name,
+            status_id=status_id,
+            start_time=start_time,
+            end_time=end_time,
+            project_id=project_id,
+            session_id=session_id,
+            env=env,
+            browser=browser,
+            author_id=author_id
+        )
 
-    def get_tests_with_repeated_digits(self, session):
+    def get_tests_with_repeated_digits(self, session) -> List[Test]:
         repeated_patterns = [f"%{d}{d}%" for d in range(10)]
-        like_filters = [Test.id.like(pattern) for pattern in repeated_patterns]
-
-        return session.query(self.model) \
-            .filter(or_(*like_filters)) \
-            .limit(10) \
-            .all()
+        like_filters = [self.model.id.like(pattern) for pattern in repeated_patterns]
+        return session.query(self.model).filter(or_(*like_filters)).limit(10).all()
 
     @staticmethod
     def copy_tests_with_new_metadata(
-            session,
+            session: Session,
             tests: List[Test],
             new_project_id: int,
-            new_author_id: int | None
-    ):
+            new_author_id: Optional[int]
+    ) -> List[Test]:
         copied_tests = []
         for test in tests:
             copied = Test(
